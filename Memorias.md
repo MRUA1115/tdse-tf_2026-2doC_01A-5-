@@ -223,7 +223,39 @@ Distinguir entre:
 
 ## 2.1 Requisitos funcionales y no funcionales
 
-[Reutilizar la tabla de requisitos de la Propuesta.md, actualizando su contenido según la implementación definitiva.]
+La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identificador para poder referirnos a cada uno en las entregas siguientes. Es la base contra la que vamos a verificar el prototipo al final del trabajo.
+
+| Grupo | ID | Requisito |
+| :-- | :-: | :-- |
+| Sensores | 1.1 | El sistema medirá la temperatura ambiente. |
+| | 1.2 | El sistema medirá la humedad del suelo con un sensor analógico. |
+| | 1.3 | El sistema medirá el pH del suelo con un sensor analógico. |
+| | 1.4 | El sistema medirá la iluminación ambiente. |
+| | 1.5 | El sistema medirá de forma continua el nivel de cada tanque (agua y solución correctora) con un sensor analógico por tanque. |
+| Actuadores | 2.1 | Una válvula solenoide regará cuando la humedad esté por debajo del mínimo configurado. |
+| | 2.2 | Una segunda válvula solenoide entregará solución correctora cuando el pH supere el umbral configurado. |
+| | 2.3 | Cada válvula entregará el volumen pedido, calculado como la sección del tanque por la diferencia de altura medida, y se cerrará al alcanzarlo. |
+| | 2.4 | Un ventilador se activará cuando la temperatura supere el umbral configurado. |
+| | 2.5 | Una lámpara blanca se activará cuando la luz esté por debajo del umbral configurado. |
+| Modos y seguridad | 3.1 | El DIP switch de encendido en OFF llevará el sistema a APAGADO. |
+| | 3.2 | Un segundo DIP switch elegirá el modo: nivel alto para AUTOMÁTICO y nivel bajo para MANUAL. |
+| | 3.3 | Un boton pulsador llevará el sistema a SET_UP y lo mantendrá ahí hasta que se lo vuelva a presionar. En SET_UP los actuadores quedarán apagados. |
+| | 3.4 | El modo de funcionamiento se determinará siguiendo el orden de prioridad establecido en la Tabla 2. |
+| | 3.5 | Si un tanque queda por debajo del nivel mínimo, el sistema terminará la entrega en curso, pasará a FALLA, bloqueará los actuadores y solo saldrá de este modo, al rellenarse por encima del nivel mínimo establecido. |
+| Interfaz en la placa | 4.1 | Un LCD 16x2 con PCF8574 por I2C mostrará el modo, las lecturas y los avisos. |
+| | 4.2 | Los botones NEXT, OK y BACK actuarán solo en MANUAL y SET_UP. |
+| | 4.3 | En MANUAL se recorrerán válvula de agua, válvula de solución, ventilador y lámpara. El ventilador y la lámpara tendrán submenú ON/OFF y las válvulas, submenú de volumen. |
+| | 4.4 | En MANUAL no se podrá pedir un volumen mayor al que hay en el tanque. |
+| | 4.5 | En SET_UP se editarán humedad mínima, temperatura máxima, luz mínima, pH máximo, nivel mínimo de cada tanque y volumen de dosis de cada válvula. OK confirmará cada valor y BACK lo descartará. |
+| | 4.6 | En SET_UP el volumen de dosis de cada válvula no podrá superar el volumen correspondiente al nivel mínimo de su tanque. Si se intenta, el LCD lo rechazará. |
+| | 4.7 | El buzzer avisará cuando un tanque quede por debajo del nivel mínimo. |
+| Almacenamiento | 5.1 | Los umbrales, los niveles mínimos y los volúmenes de dosis confirmados se guardarán en la Flash interna con CRC. |
+| | 5.2 | Se escribirá en Flash solo al salir de SET_UP y únicamente si el usuario confirmó algún valor. |
+| Monitoreo | 6.1 | El firmware enviará por UART al HM-10, en forma periódica, líneas de texto con el modo, las lecturas de los sensores y los avisos. |
+| | 6.2 | La aplicación del teléfono recibirá y mostrará ese texto. El sistema debe funcionar igual con el teléfono desconectado. |
+| Tiempo real | 7.1 | Cada vuelta del ejecutor cíclico durará menos de 1 mS, salvo cuando se realiza la escritura de Flash, cuyo tiempo se medirá y documentará como excepción. |
+
+*Tabla 6: Requisitos del proyecto.*
 
 ### 2.1.1 Sensores y adquisición de datos
 
