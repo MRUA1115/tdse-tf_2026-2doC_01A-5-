@@ -20,11 +20,7 @@
 
 # Resumen
 
-[Presentar brevemente el problema abordado, el objetivo del sistema, las principales funcionalidades implementadas, la arquitectura de hardware y firmware y los resultados obtenidos.]
-
-El presente trabajo describe el diseño e implementación de un sistema embebido de riego inteligente, destinado a supervisar distintas variables ambientales y del suelo, y actuar sobre ellas mediante actuadores.
-
-[Completar con las características definitivas del prototipo y los resultados de su verificación.]
+El presente trabajo describe el diseño e implementación de un sistema embebido de riego inteligente sobre una placa NUCLEO-F103RB montada en una PCB diseñada a medida. El sistema supervisa temperatura ambiente, humedad y pH del suelo, iluminación y el nivel de dos tanques (agua y solución correctora), controlando mediante etapas de salida la activación de dos válvulas solenoide, un ventilador y una lámpara. Para la validación en banco del prototipo, los actuadores y sensores analógicos fueron reemplazados por LEDs indicadores y potenciómetros de simulación, respectivamente. El usuario interactúa localmente mediante un LCD 16x2 (I2C), un buzzer, botones (NEXT, OK, BACK), DIP switches y un pulsador SET_UP, mientras que un módulo HM-10 (BLE) transmite por UART el estado y el registro de las mediciones a una aplicación móvil.
 
 # Registro de versiones
 
