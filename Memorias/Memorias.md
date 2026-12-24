@@ -304,7 +304,7 @@ La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identi
 - LCD 16x2 mediante I2C.
 - Pulsadores y DIP switches.
 - Buzzer.
-- Comunicación BLE mediante HM-10.
+- Comunicación BLE mediante HC-05
 
 ### 2.1.5 Almacenamiento y restricciones temporales
 
