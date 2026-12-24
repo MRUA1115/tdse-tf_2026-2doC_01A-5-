@@ -166,7 +166,7 @@ La mayoría de las soluciones comerciales existentes son productos cerrados que 
 
 ### 1.2.1 Objetivo general
 
-Desarrollar un sistema embebido capaz de supervisar las condiciones ambientales y del suelo, controlar automáticamente distintos actuadores y notificar al usuario a través de una aplicación para teléfono celular compatible con *Bluetooth*.
+El proyecto es un sistema de riego inteligente. Mide la temperatura ambiente, la humedad y el pH del suelo y la iluminación, y con esas lecturas maneja dos válvulas solenoide, un ventilador y una lámpara. Todo el control corre en una placa NUCLEO-F103RB montada sobre una PCB diseñada a medida por el grupo.
 
 ### 1.2.2 Objetivos específicos
 
@@ -179,6 +179,13 @@ Desarrollar un sistema embebido capaz de supervisar las condiciones ambientales 
 - Implementar una interfaz local mediante LCD y pulsadores.
 - Transmitir las mediciones y el estado del sistema mediante BLE.
 - Cumplir las restricciones temporales de la arquitectura de ejecución.
+
+**Resultados esperados:**
+
+1. Un prototipo funcional sobre PCB, con una NUCLEO-F103RB, que opera en los modos AUTOMÁTICO, MANUAL y SET_UP.
+2. Ensayos que verifiquen que cada vuelta del ejecutor cíclico dura menos de 1 mS.
+3. Aviso al usuario, en la placa y en el teléfono, cuando un tanque queda por debajo del nivel mínimo.
+4. Estado de funcionamiento y registro de los sensores visibles en el teléfono en tiempo real.
 
 ## 1.3 Descripción general del sistema
 
