@@ -560,7 +560,28 @@ Incluir tabla de asignación de pines.
 
 ### 3.3.1 Arquitectura de ejecución
 
-[Describir el modelo Bare Metal, Event-Triggered System y ejecutor cíclico.]
+La Tabla 4 resume los requisitos de programación del proyecto y su implementación.
+
+| Requisito | Aplicación en el proyecto |
+| :-- | :-- |
+| Bare Metal, Event-Triggered System | Sin sistema operativo. Las tareas reaccionan a los eventos de los botones, los DIPs y el pulsador, a las lecturas de los sensores y a los tiempos. |
+| Estructurada y modular | Un módulo por función: `task_sensor`, `task_system`, `task_actuator`, `task_display` y `task_comm`. |
+| Ejecutor cíclico, 1 vuelta < 1 mS | `app_update()` recorre las tareas en cada tick. Se mide NOE, LET, BCET y WCET de cada tarea. |
+| Tick de 1 mS | `HAL_SYSTICK_Callback()` incrementa un contador de ticks pendientes. |
+| Tareas no bloqueantes | Cada tarea hace una porción de trabajo por tick, sin `delay()` bloqueantes. |
+| Modelos, diagramas de estado e interfaces | Máquinas de estado de los modos y de los menús, modeladas en Itemis Create y codificadas en C. Interfaces con colas, estructuras y arrays de estructuras. |
+| Menú interactivo | Menús MANUAL y SET_UP en el LCD, navegables con NEXT, OK y BACK. |
+| Al menos dos modos de operación | APAGADO, AUTOMÁTICO, MANUAL, SET_UP y FALLA. |
+| Periférico I2C | LCD 16x2 con PCF8574. |
+| Polling, interrupciones o DMA | ADC por DMA o por polling. UART del HM-10 por interrupción o DMA. DIP switches, boton pulsador y otros botones por polling con antirrebote. |
+| Cálculo de volumen | Volumen entregado = sección del tanque por la diferencia de altura medida + offset. |
+| Configuración en Flash con CRC | Guarda los umbrales, los niveles mínimos y los volúmenes de dosis, y valida el contenido al arrancar. La escritura bloquea la CPU y rompe el límite de 1 mS, por lo que solo se hace al salir de SET_UP y únicamente si el usuario confirmó algún cambio. Se documenta como excepción del WCET. |
+| Resolución de modos por prioridad | Aplica la Tabla 2 en cada vuelta, con salida automática de FALLA. |
+| Dosificación con control de volumen | Abre la válvula hasta entregar el volumen pedido y la cierra. |
+| Transmisión de estado y registro | Envía por UART al HM-10 líneas de texto con el modo, las lecturas y los avisos. |
+| Registro (*logger*) | Salida por UART o semihosting para depuración y mediciones. |
+
+*Tabla 4: Requisitos de programación y funcionalidades adicionales implementadas.*
 
 Incluir:
 
@@ -615,17 +636,17 @@ Separar por dispositivo:
 
 ### 3.3.5 Máquina de estados y gestión de modos
 
-[Presentar el diagrama de estados global.]
+El sistema tiene cinco modos: APAGADO, SET_UP, FALLA, MANUAL y AUTOMÁTICO. Como pueden darse varias de estas condiciones a la vez, en cada vuelta del ejecutor se decide el modo actual utilizando un orden de prioridad. En la Tabla 2 se muestra ese orden, y la incluimos porque define qué pasa cuando, por ejemplo, el usuario está configurando y se vacía un tanque.
 
-Describir individualmente:
+| Prioridad | Condición | Modo resultante |
+| :-: | :-- | :-- |
+| 1 | DIP de encendido en OFF | APAGADO |
+| 2 | Pulsador SET_UP enclavado | SET_UP |
+| 3 | Algún tanque por debajo del nivel mínimo | FALLA |
+| 4 | DIP MAN/AUTO en nivel bajo | MANUAL |
+| 4 | DIP MAN/AUTO en nivel alto | AUTOMÁTICO |
 
-- APAGADO.
-- SET_UP.
-- FALLA.
-- MANUAL.
-- AUTOMÁTICO.
-
-Explicar la jerarquía de prioridades y las transiciones entre estados.
+*Tabla 2: Prioridad de los modos de operación.*
 
 ### 3.3.6 Gestión de seguridad y fallas
 
