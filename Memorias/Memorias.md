@@ -404,7 +404,15 @@ La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identi
 
 ### 2.3.1 Operación automática
 
-[Describir la supervisión de variables y la activación automática de los actuadores.]
+En el modo AUTOMÁTICO, el sistema supervisa periódicamente las variables ambientales y del suelo a partir de las mediciones de los sensores. En función de estas lecturas y de los umbrales previamente configurados, determina cuándo es necesario accionar cada uno de los actuadores.
+
+Cuando la humedad del suelo desciende por debajo del valor mínimo establecido, se activa la válvula solenoide de riego. La cantidad de agua suministrada se determina a partir de la variación del nivel del tanque, considerando su sección transversal y el volumen de dosis configurado. Una vez alcanzado el volumen solicitado, la válvula se cierra y el sistema vuelve a evaluar la humedad del suelo. Si esta continúa por debajo del umbral, se inicia un nuevo ciclo de riego.
+
+De manera análoga, cuando el pH medido supera el límite máximo configurado, se activa la válvula encargada de suministrar la solución correctora. Una vez entregada la dosis establecida, la válvula se cierra y se espera un intervalo de tiempo para permitir la mezcla de la solución con el suelo. Finalizado ese período, se realiza una nueva medición y, si el pH continúa fuera del rango esperado, se puede repetir el procedimiento hasta alcanzar el valor deseado o el límite máximo de dosificación establecido.
+
+Por otra parte, el ventilador se activa cuando la temperatura ambiente supera el umbral máximo configurado, mientras que la lámpara LED blanca se enciende cuando la iluminación desciende por debajo del mínimo establecido. Ambos actuadores permanecen activos mientras las respectivas variables se encuentren fuera de los rangos definidos y se desactivan cuando las mediciones vuelven a condiciones aceptables.
+
+Durante este modo, el usuario no interviene directamente sobre el accionamiento de los actuadores. Las decisiones de control son tomadas por el firmware a partir de las mediciones y los parámetros almacenados.
 
 ### 2.3.2 Operación manual
 
