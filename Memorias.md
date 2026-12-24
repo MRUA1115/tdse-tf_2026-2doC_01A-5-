@@ -156,9 +156,11 @@ El presente trabajo describe el diseño e implementación de un sistema embebido
 
 ## 1.1 Motivación y problemática
 
-[Describir la necesidad de automatizar el cuidado de cultivos o plantas mediante la supervisión de variables ambientales y del suelo.]
+En el cuidado de plantas, jardinería y cultivo, darle a las plantas las condiciones necesarias para optimizar su desarrollo es esencial. Para ello, se analizan se les da agua y fertilizante, luz y sombra de acuerdo a la especie. Sin embargo, esto supone un gran esfuerzo para el agricultor, o dueño de plantas.   
+La mayoría de las soluciones comerciales existentes son productos cerrados que resuelven únicamente una parte del problema: el riego por horario, que en algunos casos puede ajustarse con un sensor de humedad de suelo. Ninguno integra en un mismo sistema la corrección de pH con una solución, el control de temperatura con ventilación, la iluminación artificial y el aviso por nivel bajo de tanque.
 
-[Explicar las limitaciones de los métodos tradicionales de riego y la conveniencia de incorporar mecanismos de medición, regulación y supervisión.]
+
+
 
 ## 1.2 Objetivos del trabajo
 
