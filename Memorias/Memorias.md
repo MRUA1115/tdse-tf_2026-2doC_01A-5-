@@ -579,9 +579,9 @@ Su principio de funcionamiento se basa en la emisión de ondas acústicas de alt
 
 Midiendo el tiempo transcurrido entre la emisión y la recepción del pulso, es posible calcular la distancia entre el sensor y la superficie del líquido mediante la expresión:
 
-[
-d=\frac{v\_{\text{sonido}}\cdot t}{2}
-]
+
+$d=\frac{v\_{\text{sonido}}\cdot t}{2}$
+
 
 donde:
 
@@ -591,9 +591,9 @@ donde:
 
 Conociendo la distancia entre el sensor y el fondo del tanque, el microcontrolador puede determinar la altura del líquido mediante:
 
-[
-h=H-d
-]
+
+$h=H-d$
+
 
 donde (H) representa la distancia entre la ubicación del sensor y el fondo del tanque, mientras que (h) corresponde a la altura de líquido contenida.
 
