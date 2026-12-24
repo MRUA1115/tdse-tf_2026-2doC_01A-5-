@@ -416,7 +416,15 @@ Durante este modo, el usuario no interviene directamente sobre el accionamiento 
 
 ### 2.3.2 Operación manual
 
-[Describir la navegación por los menús y el accionamiento manual de los actuadores.]
+El modo MANUAL permite al usuario accionar individualmente los actuadores desde la interfaz local del sistema, independientemente de las decisiones que tomaría el control automático. La selección de este modo se realiza mediante el DIP switch correspondiente.
+
+La interacción se lleva a cabo mediante los botones NEXT, OK y BACK, y las opciones disponibles se presentan en el LCD. Mediante NEXT se recorre la lista de actuadores, compuesta por la válvula de riego, la válvula de solución correctora, el ventilador y la lámpara. Al presionar OK sobre uno de ellos, se accede al submenú correspondiente.
+
+Para el ventilador y la lámpara se dispone de una opción de encendido y apagado. En el caso de las válvulas solenoides, el usuario puede solicitar la entrega de un volumen determinado. El sistema controla la apertura de cada válvula hasta alcanzar el volumen solicitado, calculado a partir de la variación del nivel del tanque correspondiente.
+
+Como medida de protección, no se permite solicitar un volumen superior al disponible en el tanque. Si el usuario introduce un valor que excede este límite, la solicitud es rechazada y se informa la situación mediante el LCD. El botón BACK permite regresar al menú anterior, mientras que OK confirma la acción seleccionada.
+
+En este modo se suspenden las decisiones automáticas de control, aunque se mantienen las condiciones de seguridad del sistema. En particular, si alguno de los tanques desciende por debajo de su nivel mínimo, se activa el modo FALLA. Asimismo, al cambiar el DIP switch a la posición AUTOMÁTICO, el sistema retoma el control automático de los actuadores.
 
 ### 2.3.3 Configuración de parámetros (SET_UP)
 
