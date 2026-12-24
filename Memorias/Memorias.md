@@ -189,9 +189,84 @@ El proyecto es un sistema de riego inteligente. Mide la temperatura ambiente, la
 
 ## 1.3 Descripción general del sistema
 
-[Presentar el funcionamiento general del sistema, identificando las entradas, el procesamiento y las salidas.]
+```mermaid
+flowchart LR
+  subgraph PCB["PCB diseñada a medida"]
+    subgraph MCU["NUCLEO-F103RB"]
+      CORE["Ejecutor cíclico 1 mS<br/>task_sensor, task_system,<br/>task_actuator, task_display, task_comm"]
+      FLASH["Flash interna"]
+    end
+    subgraph UI["Interfaz de usuario"]
+      LCD["LCD 16x2"]
+      BUZ["Buzzer"]
+      BTN["Botones<br/>NEXT / OK / BACK"]
+      DIP["DIP switches: ON/OFF y MAN/AUTO"]
+      SETUP["Boton pulsador SET_UP"]
+    end
+    subgraph SENS["Sensores"]
+      STEMP["Temperatura"]
+      SHUM["Humedad de suelo"]
+      SPH["pH"]
+      SLUZ["Luz"]
+      SN1["Nivel tanque agua"]
+      SN2["Nivel tanque solución"]
+    end
+    subgraph DRV["Etapas de potencia"]
+      D1["Driver V1"]
+      D2["Driver V2"]
+      D3["Driver ventilador"]
+      D4["Driver lámpara"]
+    end
+    BLE["HM-10 (BLE)"]
+    PWR["Fuente 24 V<br/>+ reguladores 12 V / 5 V / 3,3 V"]
+  end
 
-Se recomienda incluir aquí un diagrama en bloques simplificado que permita comprender el funcionamiento global sin entrar todavía en detalles de implementación.
+  APP["Teléfono: aplicación"]
+
+  subgraph ACT["Actuadores"]
+    V1["Válvula de riego"]
+    V2["Válvula de solución"]
+    FAN["Ventilador"]
+    LAMP["Lámpara blanca"]
+  end
+
+  subgraph HID["Circuito hidráulico"]
+    T1["Tanque de agua"]
+    T2["Tanque de solución"]
+    SUELO["Suelo / planta"]
+  end
+
+  CORE <--> FLASH
+  CORE -- "I2C" --> LCD
+  CORE -- "GPIO" --> BUZ
+  BTN -- "GPIO" --> CORE
+  DIP -- "GPIO" --> CORE
+  SETUP -- "GPIO" --> CORE
+  STEMP -- "ADC" --> CORE
+  SHUM -- "ADC" --> CORE
+  SPH -- "ADC" --> CORE
+  SLUZ -- "ADC" --> CORE
+  SN1 -- "ADC" --> CORE
+  SN2 -- "ADC" --> CORE
+  CORE -- "GPIO" --> D1
+  CORE -- "GPIO" --> D2
+  CORE -- "GPIO" --> D3
+  CORE -- "GPIO" --> D4
+  D1 --> V1
+  D2 --> V2
+  D3 --> FAN
+  D4 --> LAMP
+  T1 -.-> V1 -.-> SUELO
+  T2 -.-> V2 -.-> SUELO
+  SN1 -.- T1
+  SN2 -.- T2
+  CORE -- "UART" --> BLE
+  BLE -- "BLE" --> APP
+  PWR --> MCU
+  PWR --> DRV
+```
+
+*Figura 1: Diagrama en bloques del sistema. Las líneas continuas son señales eléctricas y las punteadas el circuito hidráulico.*
 
 Elementos principales:
 
