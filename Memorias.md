@@ -281,7 +281,7 @@ La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identi
 
 - Válvula solenoide de riego.
 - Válvula solenoide de solución correctora.
-- Ventilador.
+- LED simulando el funcionamiento del ventilador
 - Lámpara LED.
 
 ### 2.1.3 Modos de operación y seguridad
