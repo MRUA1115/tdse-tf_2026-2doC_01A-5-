@@ -398,7 +398,7 @@ La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identi
 | Sensor analógico de temperatura | DHT22 | Se optó por un sensor digital que permite obtener mediciones de temperatura y humedad relativa mediante un único dispositivo, simplificando el acondicionamiento de señales y la adquisición de datos. |
 | Sensor analógico de nivel | Sensor ultrasónico | 	Se eligió un método de medición sin contacto con el líquido, evitando la necesidad de instalar sensores dentro de los tanques y facilitando la medición continua del nivel. |
 | Sensor de pH comercial | Potenciómetro de simulación | Debido al elevado costo del sensor comercial, se optó por simular su señal de salida mediante un potenciómetro, permitiendo desarrollar y verificar la lógica de adquisición y control sin depender del sensor definitivo. |
-| Módulo HM-10 | Módulo HM-05 | Debido a la falta de disponibilidad del HM-10, se reemplazó por un HM-05. Ambos permiten establecer una comunicación Bluetooth mediante UART, por lo que el cambio no modifica la arquitectura del firmware ni el mecanismo de transmisión de datos previsto. |
+| Módulo HM-10 | Módulo HC-05 | Debido a la falta de disponibilidad del HM-10, se reemplazó por un HC-05. Ambos permiten establecer una comunicación Bluetooth mediante UART, por lo que el cambio no modifica la arquitectura del firmware ni el mecanismo de transmisión de datos previsto. |
 
 ## 2.3 Casos de uso y comportamiento esperado
 
@@ -422,7 +422,7 @@ La interacción se lleva a cabo mediante los botones NEXT, OK y BACK, y las opci
 
 Para el ventilador y la lámpara se dispone de una opción de encendido y apagado. En el caso de las válvulas solenoides, el usuario puede solicitar la entrega de un volumen determinado. El sistema controla la apertura de cada válvula hasta alcanzar el volumen solicitado, calculado a partir de la variación del nivel del tanque correspondiente.
 
-Como medida de protección, no se permite solicitar un volumen superior al disponible en el tanque. Si el usuario introduce un valor que excede este límite, la solicitud es rechazada y se informa la situación mediante el LCD. El botón BACK permite regresar al menú anterior, mientras que OK confirma la acción seleccionada.
+Como medida de protección, no se permite solicitar un volumen superior al disponible en el tanque. Si el usuario introduce un valor que excede este límite, la solicitud es rechazada y se informa la situación mediante el LCD y la aplicación vinculada al módulo *Bluetooth*. El botón BACK permite regresar al menú anterior, mientras que OK confirma la acción seleccionada.
 
 En este modo se suspenden las decisiones automáticas de control, aunque se mantienen las condiciones de seguridad del sistema. En particular, si alguno de los tanques desciende por debajo de su nivel mínimo, se activa el modo FALLA. Asimismo, al cambiar el DIP switch a la posición AUTOMÁTICO, el sistema retoma el control automático de los actuadores.
 
@@ -446,7 +446,39 @@ Para finalizar la configuración, el usuario vuelve a presionar el pulsador SET_
 
 ### 2.3.4 Gestión de fallas
 
-[Describir la detección de niveles insuficientes, bloqueo de actuadores, señalización y recuperación.]
+El sistema cuenta con un mecanismo de detección y gestión de fallas destinado a prevenir el funcionamiento de los actuadores cuando las condiciones de operación no son adecuadas. En particular, se contempla la detección de niveles insuficientes de agua o solución en cualquiera de los tanques supervisados.
+
+**Detección de fallas**
+
+La condición de falla se activa cuando el nivel medido de alguno de los tanques desciende por debajo del nivel mínimo configurado. Las mediciones de nivel se supervisan periódicamente y, durante las operaciones de dosificación, se habilita un monitoreo para detectar una posible condición de nivel insuficiente.
+
+**Respuesta del sistema**
+
+Ante la detección de esta condición, el sistema ingresa en el estado `FALLA`, que tiene prioridad sobre los modos de operación manual y automático.
+
+Si la condición se detecta mientras se está ejecutando una operación de dosificación, se permite completar el volumen solicitado. Una vez finalizada dicha operación, el sistema procede a cerrar las válvulas y desactivar los demás actuadores, como el ventilador y la lámpara.
+
+Mientras permanezca activa la condición de falla, se desactivan los nuevos accionamientos de los actuadores, tanto desde la lógica automática como desde las órdenes manuales del usuario. De esta manera, se evita iniciar nuevas operaciones que puedan comprometer el funcionamiento del sistema.
+
+**Señalización de fallas**
+
+La condición de falla se comunica al usuario mediante distintos mecanismos de señalización:
+
+- **Pantalla LCD:** presenta un mensaje que informa la existencia de una condición de falla.
+- **Alarma sonora:** se activa el buzzer para advertir al usuario.
+- **Aplicación móvil:** se envía una notificación de falla cuando existe una conexión BLE disponible.
+
+Estas señales permiten identificar que el sistema se encuentra en el estado `FALLA` y requiere la intervención del usuario.
+
+**Recuperación del sistema**
+
+La recuperación se produce cuando el usuario repone el contenido del tanque que originó la falla y el sistema detecta que su nivel vuelve a superar el mínimo configurado.
+
+Una vez verificada esta condición, el sistema abandona automáticamente el estado `FALLA` y restablece el modo de funcionamiento correspondiente, de acuerdo con la configuración establecida mediante los selectores DIP y los parámetros almacenados durante el proceso `SET_UP`.
+
+De esta manera, se garantiza que los actuadores permanezcan desactivados mientras perdure una condición de nivel insuficiente y que la operación normal únicamente se reanude cuando se hayan restablecido las condiciones necesarias.
+
+
 
 ### 2.3.5 Monitoreo mediante aplicación móvil
 
