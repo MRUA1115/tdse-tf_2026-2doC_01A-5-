@@ -580,13 +580,13 @@ Su principio de funcionamiento se basa en la emisión de ondas acústicas de alt
 Midiendo el tiempo transcurrido entre la emisión y la recepción del pulso, es posible calcular la distancia entre el sensor y la superficie del líquido mediante la expresión:
 
 
-$d=\frac{v\_{\text{sonido}}\cdot t}{2}$
+$d=\frac{c}\cdot t}{2}$
 
 
 donde:
 
 - (d) es la distancia entre el sensor y la superficie del líquido.
-- (v\_{\text{sonido}}) es la velocidad de propagación del sonido en el aire.
+- (c) es la velocidad de propagación del sonido en el aire.
 - (t) es el tiempo transcurrido entre la emisión y la recepción del pulso.
 
 Conociendo la distancia entre el sensor y el fondo del tanque, el microcontrolador puede determinar la altura del líquido mediante:
@@ -604,7 +604,7 @@ La adquisición de las mediciones se realiza mediante señales digitales: el mic
 
 ### 2.4.3 Actuadores
 
-[Características eléctricas y funcionales de válvulas, ventilador y lámpara.]
+[COMPLETAR]
 
 ### 2.4.4 Interfaz y comunicación
 
@@ -612,7 +612,7 @@ La adquisición de las mediciones se realiza mediante señales digitales: el mic
 
 ### 2.4.5 Alimentación
 
-[Descripción de la fuente de 24 V y las tensiones de alimentación requeridas.]
+[COMPLETAR]
 
 ---
 
@@ -867,7 +867,7 @@ Cada fragmento deberá tener numeración de líneas y una explicación asociada.
 
 ## 4.1 Metodología de verificación
 
-[Explicar el procedimiento utilizado para verificar cada módulo y el sistema completo.]
+[COMPLETAR]
 
 Definir los instrumentos de medición, condiciones de ensayo, criterios de aceptación y resultados esperados.
 
@@ -875,49 +875,69 @@ Definir los instrumentos de medición, condiciones de ensayo, criterios de acept
 
 ### 4.2.1 Medición analógica mediante ADC
 
-[Ensayos con potenciómetro y LDR. Comparación entre valores de entrada y valores procesados.]
+[COMPLETAR]
+
+Ensayos con potenciómetro y LDR. Comparación entre valores de entrada y valores procesados.
 
 ### 4.2.2 Sensor DHT22
 
-[Ensayos de temperatura y humedad, precisión, estabilidad y tiempos de adquisición.]
+[COMPLETAR]
+
+Ensayos de temperatura y humedad, precisión, estabilidad y tiempos de adquisición.
 
 ### 4.2.3 Sensores ultrasónicos
 
-[Ensayos de distancia y nivel de los dos tanques. Error de medición y repetibilidad.]
+[COMPLETAR]
+
+Ensayos de distancia y nivel de los dos tanques. Error de medición y repetibilidad.
 
 ## 4.3 Ensayos de actuadores
 
 ### 4.3.1 Válvulas solenoides
 
-[Verificación de apertura, cierre y dosificación por volumen.]
+[COMPLETAR]
+
+Verificación de apertura, cierre y dosificación por volumen.
 
 ### 4.3.2 Ventilador y lámpara
 
-[Verificación de las condiciones de activación y desactivación.]
+[COMPLETAR]
+
+Verificación de las condiciones de activación y desactivación.
 
 ## 4.4 Ensayos de modos de operación y seguridad
 
-[Verificar los cinco modos, prioridades, transiciones, fallas y recuperación.]
+[COMPLETAR]
+
+Verificar los cinco modos, prioridades, transiciones, fallas y recuperación.
 
 ## 4.5 Ensayos de interfaz y comunicación
 
-[Verificar LCD, botones, antirrebote, menús, buzzer y transmisión BLE.]
+[COMPLETAR]
+
+Verificar LCD, botones, antirrebote, menús, buzzer y transmisión BLE.
 
 ## 4.6 Ensayos de integración
 
-[Presentar ensayos del sistema completo, fotografías y resultados.]
+[COMPLETAR]
 
-**Video demostrativo:** [Incluir enlace al video del prototipo funcionando.]
+Presentar ensayos del sistema completo, fotografías y resultados.
+
+**Video demostrativo:** [Incluir enlace al video del prototipo funcionando.] [COMPLETAR]
 
 ## 4.7 Análisis temporal del firmware
 
 ### 4.7.1 Medición del WCET de cada tarea
 
-[Presentar la metodología de medición y los resultados para `task_sensor`, `task_system`, `task_actuator`, `task_display` y `task_comm`.]
+[COMPLETAR]
+
+Presentar la metodología de medición y los resultados para `task_sensor`, `task_system`, `task_actuator`, `task_display` y `task_comm`.
 
 ### 4.7.2 Tiempo de ejecución del ejecutor cíclico
 
-[Analizar el tiempo total de cada vuelta y verificar el requisito de 1 ms.]
+[COMPLETAR]
+
+Analizar el tiempo total de cada vuelta y verificar el requisito de 1 ms.
 
 ### 4.7.3 Factor de utilización de CPU
 
