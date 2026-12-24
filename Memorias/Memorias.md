@@ -428,7 +428,21 @@ En este modo se suspenden las decisiones automáticas de control, aunque se mant
 
 ### 2.3.3 Configuración de parámetros (SET_UP)
 
-[Describir la modificación, confirmación, validación y almacenamiento de parámetros.]
+El modo SET_UP permite modificar los parámetros que determinan el comportamiento del sistema. Se accede mediante un pulsador dedicado, que permanece enclavado durante toda la configuración. Mientras este modo se encuentra activo, los actuadores permanecen apagados y no se ejecutan las acciones de control automático ni manual.
+
+La navegación por las opciones se realiza mediante los botones NEXT, OK y BACK. El usuario puede seleccionar y modificar los siguientes parámetros:
+- Humedad mínima del suelo.
+- Temperatura máxima permitida.
+- Iluminación mínima.
+- Umbral de pH.
+- Nivel mínimo de cada tanque.
+- Volumen de dosis de la válvula de riego.
+- Volumen de dosis de la válvula de solución correctora.
+Una vez seleccionado un parámetro, el usuario puede modificar su valor y confirmarlo mediante OK. Si desea descartar la modificación, puede utilizar BACK. De esta manera, únicamente los valores confirmados se consideran cambios válidos dentro de la sesión de configuración.
+
+Además, se establecen restricciones para evitar configuraciones incompatibles con las condiciones de funcionamiento del sistema. En particular, el volumen de dosis de cada válvula no puede superar el volumen disponible correspondiente al nivel mínimo establecido para su tanque. Si se intenta ingresar un valor que incumple esta condición, el sistema rechaza la modificación y lo informa mediante el LCD.
+
+Para finalizar la configuración, el usuario vuelve a presionar el pulsador SET_UP, que deja de estar enclavado. En ese momento, si se confirmó al menos una modificación, los nuevos parámetros se almacenan en la memoria Flash interna del microcontrolador, incorporando un mecanismo de verificación mediante CRC. Si no se confirmó ningún cambio, no se realiza ninguna escritura. De esta manera, se evita efectuar escrituras innecesarias en la memoria no volátil.
 
 ### 2.3.4 Gestión de fallas
 
