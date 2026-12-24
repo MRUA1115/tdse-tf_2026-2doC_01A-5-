@@ -393,16 +393,12 @@ La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identi
 
 ## 2.2 Evolución de los requisitos
 
-[Documentar las diferencias entre la propuesta inicial y la solución finalmente implementada.]
-
-Se recomienda utilizar una tabla:
-
 | Requisito original | Modificación realizada | Justificación |
 |:---|:---|:---|
-| Sensor analógico de temperatura | DHT22 | [Completar] |
-| Sensor analógico de nivel | Sensor ultrasónico | [Completar] |
-| Sensor de pH comercial | Potenciómetro de simulación | Costo del sensor |
-| [Otros cambios] | [Completar] | [Completar] |
+| Sensor analógico de temperatura | DHT22 | Se optó por un sensor digital que permite obtener mediciones de temperatura y humedad relativa mediante un único dispositivo, simplificando el acondicionamiento de señales y la adquisición de datos. |
+| Sensor analógico de nivel | Sensor ultrasónico | 	Se eligió un método de medición sin contacto con el líquido, evitando la necesidad de instalar sensores dentro de los tanques y facilitando la medición continua del nivel. |
+| Sensor de pH comercial | Potenciómetro de simulación | Debido al elevado costo del sensor comercial, se optó por simular su señal de salida mediante un potenciómetro, permitiendo desarrollar y verificar la lógica de adquisición y control sin depender del sensor definitivo. |
+| Modulo HM-10 | HM-05 | Debido a la falta de disponibilidad del HM-10, se reemplazó por un HM-05. Ambos permiten establecer una comunicación Bluetooth mediante UART, por lo que el cambio no modifica la arquitectura del firmware ni el mecanismo de transmisión de datos previsto. |
 
 ## 2.3 Casos de uso y comportamiento esperado
 
