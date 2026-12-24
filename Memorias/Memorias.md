@@ -303,17 +303,23 @@ Incluir:
 
 ## 1.5 Alcance y limitaciones
 
-[Definir qué funcionalidades quedaron incluidas en el prototipo y cuáles fueron excluidas o modificadas durante el desarrollo.]
 
-Distinguir entre:
-
-- Funcionalidades originalmente previstas.
-- Funcionalidades efectivamente implementadas.
-- Limitaciones técnicas o económicas.
-- Posibles ampliaciones futuras.
-
+- **Exactitud de la dosis:** el volumen entregado se calcula con la variación de altura del tanque, así que la exactitud depende de la resolución del sensor de nivel. Con dosis chicas la variación de altura es chica y el error relativo aumenta.
+- **Corte de alimentación en SET_UP:** los valores confirmados en una sesión se escriben en el Flash al salir de SET_UP. Si se corta la alimentación antes, se pierden y el sistema arranca con los valores guardados anteriormente.
+- **APAGADO:** deja los actuadores en estado seguro pero no corta la alimentación. Para cortarla hay que desconectar la fuente.
+- **Aplicación del teléfono:** solo recibe y muestra texto. No se puede controlar el sistema desde ella, y el aviso por buzzer suena únicamente en la placa.
+- **Supuesto:** el formato de las líneas de texto que se envían al HM-10 lo define el grupo, y la aplicación las muestra tal como llegan.
+- **Supuesto:** los modelos de sensores, las constantes de calibración de los tanques (sección y altura) y los valores por defecto de los umbrales se definen en la etapa de diseño. 
 ---
+- Simulación de sensores y actuadores: Por razones de costo y portabilidad del prototipo en laboratorio, los sensores analógicos fueron reemplazados por potenciómetros y los actuadores (válvulas solenoide, ventilador y lámpara) por LEDs.
 
+- Exactitud de la dosis: El volumen entregado se calcula con la variación de altura del tanque; la exactitud depende de la resolución de medición de nivel.
+
+- Corte de alimentación en SET_UP: Los valores confirmados se escriben en la Flash recién al salir de SET_UP. Si se corta la energía antes, se pierden y el sistema arranca con los valores previos.
+
+- Modo APAGADO: Deja los actuadores en estado seguro, pero no corta la alimentación (para eso hay que desconectar la fuente).
+
+- Aplicación móvil: Solo recibe y muestra texto; no permite controlar el sistema remotamente, y el aviso por buzzer es exclusivamente local.
 # Capítulo 2: Introducción específica
 
 ## 2.1 Requisitos funcionales y no funcionales
