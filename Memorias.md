@@ -198,7 +198,18 @@ Elementos principales:
 
 ## 1.4 Análisis de sistemas similares
 
-[Reutilizar y adaptar el análisis de productos comerciales desarrollado en la Propuesta.md.]
+Para ubicar el proyecto frente a lo que ya existe, revisamos tres soluciones comerciales de riego con control inalámbrico. En la Tabla 5 se resume qué hace cada una, cómo se conecta y en qué se diferencia de nuestro sistema. No incluimos precios porque cambian seguido y varían según el país.
+
+| Producto | Qué hace | Conexión | Diferencia con nuestro proyecto |
+| :-- | :-- | :-- | :-- |
+| **GARDENA Water Control Bluetooth** | Se conecta a canillas con rosca de 26,5 mm (G 3/4) o 33,3 mm (G 1) y se configura desde la app GARDENA Bluetooth, dentro de un radio de unos 10 m. Permite programar hasta 3 riegos automáticos con distintos horarios, duraciones y repeticiones, y se puede configurar una pausa por lluvia. Admite el sensor de humedad de suelo de GARDENA. Funciona con una pila alcalina de 9 V que no se incluye. | Bluetooth; el teléfono debe soportar Bluetooth Low Energy 4.0. | Riega por programa horario y, con el sensor opcional, puede tener en cuenta la humedad del suelo. |
+| **Eve Aqua** | Controlador que se conecta a una canilla exterior y riega según los horarios que se cargan en la app Eve, con hasta 7 períodos de riego por día. Tiene un botón para abrir o cerrar el agua sin la app y, al terminar cada riego, muestra cuánta agua se usó, calculada con un caudal que el usuario puede ajustar. No depende de la nube ni de un puente para regar. Funciona con 2 pilas AA. | Bluetooth y Thread. Funciona solo con dispositivos Apple, y para controlarlo fuera de casa hace falta un HomePod, un HomePod mini o un Apple TV. | Riega por horario, puede frenar el riego en días de lluvia y reporta el consumo. |
+| **RainPoint, temporizador Bluetooth para manguera** | Se conecta a la canilla y se programa desde la app RainPoint, con dos tipos de programa (riego a una hora fija o riego repetido en ciclos con pausas para que el suelo absorba), riego manual temporal sin cambiar el programa y un retraso por lluvia de 24, 48 o 72 horas. Una vez cargado el programa, riega aunque el teléfono se desconecte. | Bluetooth, con un alcance publicado de 60 m. | Riega por programa horario o en ciclos, con retraso por lluvia que el usuario elige. |
+
+*Tabla 5: Soluciones existentes relevadas.*
+
+Los tres son productos cerrados que resuelven una parte del problema: riego por horario, que en algunos casos se puede ajustar con un sensor de humedad de suelo. Ninguno integra el control de temperatura con ventilación, la iluminación con lámpara ni el aviso por nivel de tanque. Esa diferencia es lo que buscamos cubrir al juntar todas esas funciones en un solo sistema con un firmware diseñado para esto.
+
 
 Incluir:
 
