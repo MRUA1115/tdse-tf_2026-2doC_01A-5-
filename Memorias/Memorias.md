@@ -478,21 +478,129 @@ Una vez verificada esta condición, el sistema abandona automáticamente el esta
 
 De esta manera, se garantiza que los actuadores permanezcan desactivados mientras perdure una condición de nivel insuficiente y que la operación normal únicamente se reanude cuando se hayan restablecido las condiciones necesarias.
 
-
-
 ### 2.3.5 Monitoreo mediante aplicación móvil
 
-[Describir la transmisión de información y el comportamiento del sistema cuando no existe conexión con el teléfono.]
+El sistema incorpora un mecanismo de monitoreo inalámbrico que permite al usuario consultar el estado de funcionamiento y las variables medidas mediante una aplicación móvil. La comunicación se establece a través de un módulo Bluetooth conectado al microcontrolador mediante una interfaz UART.
+
+**Transmisión de información**
+
+El microcontrolador transmite periódicamente información hacia el módulo Bluetooth, que se encarga de reenviarla al dispositivo móvil conectado. Los datos se transmiten mediante mensajes de texto que contienen información relevante sobre el funcionamiento del sistema.
+
+Entre los datos enviados se incluyen:
+
+- **Modo de funcionamiento:** indica si el sistema se encuentra operando en modo automático o manual.
+- **Variables medidas:** incluye las lecturas de los sensores de humedad, temperatura, pH e iluminación.
+- **Niveles de los tanques:** informa las mediciones correspondientes a los depósitos de agua y solución correctora.
+- **Avisos y condiciones de falla:** comunica situaciones relevantes detectadas durante la supervisión del sistema, como la presencia de niveles insuficientes.
+
+La aplicación móvil recibe estos mensajes y presenta la información al usuario, permitiéndole consultar el estado general del sistema sin necesidad de encontrarse junto al dispositivo.
+
+**Limitaciones de comunicación**
+
+La comunicación inalámbrica tiene carácter exclusivamente unidireccional: el microcontrolador transmite información hacia la aplicación, pero no recibe instrucciones provenientes del teléfono. Por lo tanto, la aplicación no permite modificar parámetros de configuración, cambiar el modo de funcionamiento ni accionar los actuadores. Estas operaciones deben realizarse directamente mediante los controles físicos del dispositivo.
+
+**Funcionamiento sin conexión**
+
+La disponibilidad de la conexión Bluetooth no constituye una condición necesaria para el funcionamiento del sistema. En caso de que el teléfono no se encuentre conectado, se interrumpirá únicamente la transmisión de información hacia la aplicación móvil.
+
+El microcontrolador continuará ejecutando normalmente las tareas de adquisición de datos, supervisión de variables y control de actuadores, sin alterar la lógica de funcionamiento automático ni manual. Asimismo, los mecanismos locales de señalización y notificación, como la pantalla LCD y el buzzer, permanecerán funcionando.
+
+Cuando se restablezca la conexión inalámbrica, podrá reanudarse la transmisión de información hacia la aplicación, sin que sea necesario reiniciar el sistema.
 
 ## 2.4 Descripción de los componentes principales
 
+En esta sección se describen los principales componentes electrónicos y electromecánicos que conforman el sistema, detallando sus características, funciones y participación dentro de la arquitectura general. Se incluyen los elementos de procesamiento, adquisición de datos, accionamiento, alimentación y comunicación, así como los dispositivos de interacción con el usuario.
+
+El objetivo es presentar los criterios de elección y la función de cada componente, proporcionando una visión general de la implementación del sistema y de la integración entre sus distintas partes asociadas.
+
 ### 2.4.1 Unidad de procesamiento
 
-[STM32F103RBT6 y placa NUCLEO-F103RB. Características relevantes para el proyecto.]
+La unidad de procesamiento está constituida por el microcontrolador **STM32F103RBT6**, integrado en la placa de desarrollo **NUCLEO-F103RB**, ambas pertenecientes a STMicroelectronics. Este dispositivo se encarga de ejecutar la lógica de control, adquirir las señales provenientes de los sensores, procesar las mediciones y gestionar el accionamiento de los distintos actuadores y los mecanismos de comunicación del sistema.
+
+El STM32F103RBT6 está basado en una arquitectura ARM Cortex-M3 de 32 bits, con una frecuencia máxima de funcionamiento de 72 MHz. Dispone de 128 KB de memoria Flash para el almacenamiento del programa y 20 KB de memoria SRAM para las variables y estructuras de datos utilizadas durante su ejecución.
+
+Entre sus principales características, relevantes para la implementación del proyecto, se destacan:
+
+- **Conversión analógico-digital (ADC):** dispone de dos convertidores ADC de 12 bits, con hasta 16 canales de entrada cada uno. Esta característica permite adquirir las señales analógicas provenientes de los sensores de pH e iluminación, así como las correspondientes a los sensores de nivel de los tanques.
+- **Entradas y salidas digitales (GPIO):** cuenta con una amplia disponibilidad de terminales configurables como entradas o salidas digitales. Se utilizan para la lectura de pulsadores, switches y otras señales de estado, así como para el control de los circuitos de accionamiento de los actuadores.
+- **Interfaces de comunicación:** incorpora hasta tres interfaces USART, dos interfaces I²C y dos interfaces SPI. En particular, las interfaces USART permiten establecer la comunicación con el módulo Bluetooth y disponer de un canal serie para depuración, mientras que I²C facilita la conexión con periféricos como la pantalla LCD mediante su adaptador.
+- **Temporizadores:** dispone de tres temporizadores de propósito general de 16 bits y un temporizador avanzado, que permiten implementar bases de tiempo, generar señales PWM y gestionar tareas periódicas del sistema.
+- **Interrupciones y DMA:** cuenta con mecanismos de interrupción y acceso directo a memoria (DMA), que permiten gestionar eventos de periféricos y transferencias de datos reduciendo la intervención directa del procesador.
+
+Por su parte, la placa NUCLEO-F103RB proporciona los elementos necesarios para facilitar el desarrollo y la implementación del sistema. Incorpora un programador y depurador ST-LINK/V2-1, que permite cargar el firmware y realizar tareas de depuración mediante una conexión USB, sin requerir hardware adicional. Además, dispone de conectores de expansión compatibles con Arduino Uno R3 y conectores ST Morpho, que permiten acceder a las terminales del microcontrolador y conectar los distintos módulos y periféricos externos.
+
+La placa también incorpora un regulador de alimentación, indicadores LED y pulsadores de usuario y reinicio, facilitando las tareas de desarrollo y verificación del funcionamiento.
 
 ### 2.4.2 Sensores
 
-[Principio de funcionamiento de cada sensor, características y señales entregadas.]
+El sistema incorpora distintos dispositivos de medición destinados a adquirir información sobre las condiciones ambientales y el estado de los tanques. Las señales obtenidas son procesadas por el microcontrolador para realizar las tareas de seguimiento y control correspondientes.
+
+A continuación, se describen los principios de funcionamiento y las características principales de cada uno de los dispositivos utilizados.
+
+#### 2.4.2.1 Sensor de temperatura y humedad (DHT22)
+
+Para la medición de temperatura y humedad relativa del ambiente se utiliza el sensor digital DHT22 (AM2302). Este dispositivo integra dos elementos de sensado: un termistor para la medición de temperatura y un sensor capacitivo para determinar la humedad relativa.
+
+El principio de medición de temperatura se basa en la variación de la resistencia eléctrica del termistor en función de la temperatura. Por otro lado, la medición de humedad se realiza mediante un elemento capacitivo cuya capacidad eléctrica varía de acuerdo con la cantidad de humedad absorbida por su material dieléctrico.
+
+El dispositivo incorpora un circuito integrado encargado de acondicionar las señales, realizar las conversiones correspondientes y transmitir los resultados mediante una única salida. De esta manera, no se requiere utilizar las entradas analógicas del microcontrolador.
+
+La comunicación con el STM32 se realiza mediante una línea digital bidireccional. El microcontrolador interpreta esta información y obtiene las mediciones de temperatura y humedad relativa para su posterior procesamiento.
+
+#### 2.4.2.2 Sensor de iluminación (fotorresistor)
+
+Para la medición de la intensidad luminosa se utiliza una fotorresistencia. Se trata de un componente cuya resistencia eléctrica varía en función de la cantidad de luz incidente sobre su superficie fotosensible.
+
+Debido a que el dispositivo presenta una variación resistiva y no entrega directamente una tensión proporcional a la iluminación, se implementa un divisor resistivo que permite obtener una señal de tensión analógica medible por el conversor ADC del STM32.
+
+La tensión de salida depende de la resistencia de la fotorresistencia y de la resistencia fija utilizada en el divisor. A partir de la conversión analógico-digital, el microcontrolador obtiene un valor numérico que permite establecer una relación con las condiciones de iluminación del ambiente.
+
+Este dispositivo se utiliza para supervisar las condiciones de iluminación y proporcionar información a la lógica de control del sistema.
+
+#### 2.4.2.3 Simulación de la medición de pH mediante potenciómetro
+
+Para la implementación y validación de la adquisición de la variable pH se utiliza un potenciómetro de 100 kΩ como elemento de simulación de la señal proveniente de un sensor de pH.
+
+En una implementación definitiva, la medición de pH se realiza mediante un electrodo cuyo potencial eléctrico varía en función de la actividad de los iones hidrógeno presentes en la solución. Esta señal requiere una etapa de acondicionamiento adecuada antes de ser adquirida por el microcontrolador.
+
+En el prototipo desarrollado, el potenciómetro permite generar manualmente una tensión analógica variable, simulando la señal de salida que entregaría una etapa de acondicionamiento de un sensor de pH.
+
+El componente se conecta formando un divisor de tensión, con sus extremos vinculados a la alimentación y a masa, mientras que el terminal central se conecta a una entrada analógica del STM32. De esta manera, al modificar la posición del cursor se obtiene una tensión variable dentro del rango de alimentación establecido.
+
+El conversor ADC de 12 bits del microcontrolador digitaliza dicha tensión, generando un valor comprendido entre 0 y 4095, que posteriormente puede asociarse a un valor de pH dentro del rango de operación definido por el sistema.
+
+Es importante destacar que este dispositivo no realiza una medición real del pH, sino que permite verificar el funcionamiento de la adquisición analógica, el procesamiento de la variable y la respuesta de la lógica de control ante diferentes valores simulados.
+
+#### 2.4.2.4 Sensores ultrasónicos de nivel
+
+Para determinar el nivel de líquido presente en los tanques se utilizan sensores ultrasónicos de distancia. Estos dispositivos permiten realizar mediciones sin contacto directo con el líquido, evitando la necesidad de introducir elementos de medición en su interior.
+
+Su principio de funcionamiento se basa en la emisión de ondas acústicas de alta frecuencia y la detección de su reflexión sobre una superficie. El sensor emite un pulso ultrasónico que se propaga por el aire hasta alcanzar la superficie del líquido. Una vez reflejada, la onda retorna al receptor del dispositivo.
+
+Midiendo el tiempo transcurrido entre la emisión y la recepción del pulso, es posible calcular la distancia entre el sensor y la superficie del líquido mediante la expresión:
+
+[
+d=\frac{v\_{\text{sonido}}\cdot t}{2}
+]
+
+donde:
+
+- (d) es la distancia entre el sensor y la superficie del líquido.
+- (v\_{\text{sonido}}) es la velocidad de propagación del sonido en el aire.
+- (t) es el tiempo transcurrido entre la emisión y la recepción del pulso.
+
+Conociendo la distancia entre el sensor y el fondo del tanque, el microcontrolador puede determinar la altura del líquido mediante:
+
+[
+h=H-d
+]
+
+donde (H) representa la distancia entre la ubicación del sensor y el fondo del tanque, mientras que (h) corresponde a la altura de líquido contenida.
+
+La información obtenida permite supervisar el nivel de los depósitos, verificar la disponibilidad de líquido para las operaciones de dosificación y detectar condiciones de nivel insuficiente.
+
+La adquisición de las mediciones se realiza mediante señales digitales: el microcontrolador inicia cada medición mediante una señal de disparo y posteriormente mide la duración del pulso de respuesta, cuyo ancho es proporcional a la distancia detectada.
+
 
 ### 2.4.3 Actuadores
 
