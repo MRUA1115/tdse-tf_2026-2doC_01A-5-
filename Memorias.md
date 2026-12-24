@@ -223,7 +223,7 @@ Distinguir entre:
 
 ## 2.1 Requisitos funcionales y no funcionales
 
-La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identificador para poder referirnos a cada uno en las entregas siguientes. Es la base contra la que vamos a verificar el prototipo al final del trabajo.
+La Tabla 6 reúne los requisitos del sistema, agrupados por tema y con un identificador para poder referirnos a cada uno a lo largo del desarrollo del prototipo.
 
 | Grupo | ID | Requisito |
 | :-- | :-: | :-- |
