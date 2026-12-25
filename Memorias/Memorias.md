@@ -608,7 +608,50 @@ La adquisición de las mediciones se realiza mediante señales digitales: el mic
 
 ### 2.4.4 Interfaz y comunicación
 
-[Características del LCD, PCF8574, pulsadores, buzzer y módulo HM-10.]
+El sistema incorpora distintos dispositivos destinados a facilitar la interacción con el usuario, proporcionar información sobre su estado de funcionamiento y permitir la comunicación inalámbrica con una aplicación móvil. Estos elementos comprenden una pantalla LCD, pulsadores de control, un indicador sonoro y un módulo de comunicación Bluetooth.
+
+#### 2.4.4.1 Pantalla LCD y adaptador I²C
+
+Para la visualización local de información se utiliza una pantalla LCD de 16 columnas por 2 filas, modelo WC1602A, compatible con el controlador HD44780. Este dispositivo permite presentar mensajes de estado, valores medidos por los sensores, opciones de configuración y notificaciones de fallas.
+
+Para reducir la cantidad de conexiones necesarias con el microcontrolador, se incorpora un módulo adaptador con expansor de entradas y salidas PCF8574T.
+
+El PCF8574T es un circuito integrado que proporciona ocho terminales de entrada/salida digitales controlables mediante una interfaz de comunicación I²C. En esta aplicación, sus salidas se utilizan para gestionar las señales de control y datos de la pantalla LCD, permitiendo realizar las transferencias en modo de 4 bits.
+
+La comunicación entre el STM32 y el adaptador se realiza mediante la interfaz I²C1, utilizando los terminales PB6 (SCL) y PB7 (SDA), configurados a una frecuencia de reloj de 100 kHz. De esta manera, la conexión entre ambos dispositivos requiere únicamente cuatro conductores: alimentación, masa y las dos líneas de comunicación.
+
+La incorporación de este adaptador simplifica el conexionado del sistema y reduce la cantidad de terminales GPIO requeridos, permitiendo destinar dichos recursos a otros periféricos.
+
+#### 2.4.4.2 Pulsadores de interacción
+
+Para permitir la interacción directa del usuario con el sistema se incorporan pulsadores conectados a entradas digitales del microcontrolador.
+
+Estos dispositivos permiten navegar por los menús de la interfaz, seleccionar opciones, confirmar operaciones y modificar parámetros durante el proceso de configuración (`SET_UP`). Asimismo, permiten realizar las acciones correspondientes a la operación manual del sistema.
+
+El microcontrolador detecta las transiciones de estado de las entradas digitales asociadas a los pulsadores y procesa los eventos correspondientes dentro de la lógica de control.
+
+Las entradas requieren una configuración eléctrica que establezca niveles lógicos definidos tanto durante la activación como durante el reposo del pulsador.&#x20;
+
+#### 2.4.4.3 Indicador sonoro&#x20;
+
+El sistema incorpora un buzzer como dispositivo de señalización acústica, destinado a advertir al usuario sobre determinadas condiciones de funcionamiento.
+
+Su accionamiento se encuentra bajo el control del microcontrolador, que genera la señal eléctrica necesaria para activar el dispositivo cuando se producen los eventos previstos por la lógica de control.
+
+Entre sus aplicaciones principales se encuentra la señalización de condiciones de falla y la generación de avisos durante la interacción con el usuario. De esta manera, complementa la información presentada visualmente mediante la pantalla LCD, permitiendo advertir determinadas situaciones incluso cuando el usuario no se encuentra observando directamente la interfaz.
+
+#### 2.4.4.4 Módulo de comunicación Bluetooth HC-05
+
+Para implementar la comunicación inalámbrica con la aplicación móvil se utiliza un módulo Bluetooth HC-05. Este dispositivo permite establecer una conexión inalámbrica con otros equipos compatibles y transmitir información mediante un enlace serie transparente.
+
+El módulo utiliza tecnología Bluetooth clásica, que permite emular una conexión serie UART a través de un enlace inalámbrico. De esta manera, los datos enviados por el microcontrolador mediante la interfaz UART son transmitidos al dispositivo móvil, sin necesidad de implementar directamente los protocolos de comunicación Bluetooth en el firmware.
+
+La conexión con el STM32 se realiza mediante las señales de transmisión y recepción serie (TX y RX), junto con las conexiones de alimentación y masa. La transmisión y recepción de datos se efectúan de manera asíncrona, utilizando una velocidad de comunicación configurable.
+
+En la arquitectura implementada, el canal de comunicación se utiliza exclusivamente para transmitir información desde el microcontrolador hacia la aplicación móvil. Los datos enviados incluyen las variables medidas por los sensores, el modo de funcionamiento y las notificaciones correspondientes a eventos relevantes del sistema.
+
+La utilización de este módulo permite incorporar una interfaz de monitoreo remoto sin modificar la lógica principal de control. Asimismo, la comunicación inalámbrica constituye una funcionalidad complementaria, por lo que la operación del sistema no depende de la existencia de una conexión Bluetooth activa.
+
 
 ### 2.4.5 Alimentación
 
