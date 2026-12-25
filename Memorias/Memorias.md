@@ -580,7 +580,7 @@ Su principio de funcionamiento se basa en la emisión de ondas acústicas de alt
 Midiendo el tiempo transcurrido entre la emisión y la recepción del pulso, es posible calcular la distancia entre el sensor y la superficie del líquido mediante la expresión:
 
 
-$d=\frac{c}\cdot t}{2}$
+$d = \frac{c \cdot t}{2}$
 
 
 donde:
