@@ -217,7 +217,7 @@ flowchart LR
       D3["Driver ventilador"]
       D4["Driver lámpara"]
     end
-    BLE["HM-10 (BLE)"]
+    BLE["HC-05 (BLE 2.0)"]
     PWR["Fuente 24 V<br/>+ reguladores 12 V / 5 V / 3,3 V"]
   end
 
@@ -275,7 +275,7 @@ Elementos principales:
 - Subsistema de actuadores.
 - Interfaz de usuario.
 - Almacenamiento no volátil.
-- Comunicación inalámbrica HM-10.
+- Comunicación inalámbrica HC-05.
 - Sistema de alimentación.
 
 ## 1.4 Análisis de sistemas similares
@@ -941,57 +941,61 @@ Analizar el tiempo total de cada vuelta y verificar el requisito de 1 ms.
 
 ### 4.7.3 Factor de utilización de CPU
 
-[Presentar el cálculo del factor de utilización y discutir el margen temporal disponible.]
+[COMPLETAR]
+
+Presentar el cálculo del factor de utilización y discutir el margen temporal disponible.
 
 ### 4.7.4 Escritura en memoria Flash
 
-[Medir y documentar el tiempo de escritura como excepción al presupuesto temporal.]
+[COMPLETAR]
+
+Medir y documentar el tiempo de escritura como excepción al presupuesto temporal.
 
 ## 4.8 Análisis de utilización de memoria
 
 ### 4.8.1 Ocupación de memoria Flash
 
-[Incluir salida de Console y Build Analyzer.]
+[COMPLETAR]
+
+Incluir salida de Console y Build Analyzer.
 
 ### 4.8.2 Ocupación de memoria RAM
 
-[Describir las secciones text, data, bss y demás regiones informadas por el compilador.]
+[COMPLETAR]
+
+Describir las secciones text, data, bss y demás regiones informadas por el compilador.
 
 ### 4.8.3 Análisis de capacidad disponible
 
-[Comparar la ocupación obtenida con la capacidad total de la memoria del microcontrolador.]
+[COMPLETAR]
+
+Comparar la ocupación obtenida con la capacidad total de la memoria del microcontrolador.
 
 ## 4.9 Consumo eléctrico
 
 ### 4.9.1 Consumo de la línea de 3,3 V
 
-[Medición de tensión y corriente.]
+[COMPLETAR]
+
+Medición de tensión y corriente.
 
 ### 4.9.2 Consumo de la línea de 5 V
 
-[Medición de tensión y corriente.]
+[COMPLETAR]
+
+Medición de tensión y corriente.
 
 ### 4.9.3 Comparación entre funcionamiento normal y bajo consumo
 
-[Incluir tablas y gráficos comparativos, explicando el procedimiento de medición.]
+[COMPLETAR]
+
+Incluir tablas y gráficos comparativos, explicando el procedimiento de medición.
 
 ## 4.10 Verificación de requisitos
 
-[Presentar una matriz de cumplimiento que relacione cada requisito original con su implementación y evidencia de verificación.]
+[COMPLETAR]
 
-| ID | Requisito | Estado final | Evidencia |
-|:---:|:---|:---:|:---|
-| 1.1 | Sensores | [Estado] | [Ensayo] |
-| 1.2 | Actuadores | [Estado] | [Ensayo] |
-| 1.3 | Modos y seguridad | [Estado] | [Ensayo] |
-| 1.4 | Interfaz | [Estado] | [Ensayo] |
-| 1.5 | Almacenamiento | [Estado] | [Ensayo] |
-| 1.6 | Comunicación BLE | [Estado] | [Ensayo] |
-| 1.7 | Hardware y tiempo real | [Estado] | [Ensayo] |
-
-## 4.11 Documentación del desarrollo
-
-[Incluir enlaces al repositorio, código fuente, esquemáticos, PCB, documentación de componentes y demás recursos relevantes.]
+Presentar una matriz de cumplimiento que relacione cada requisito original con su implementación y evidencia de verificación.
 
 ---
 
@@ -999,24 +1003,20 @@ Analizar el tiempo total de cada vuelta y verificar el requisito de 1 ms.
 
 ## 5.1 Resultados obtenidos
 
-[Resumir los objetivos alcanzados, funcionalidades implementadas y resultados de los ensayos.]
+[COMPLETAR]
+Resumir los objetivos alcanzados, funcionalidades implementadas y resultados de los ensayos.
 
 ## 5.2 Dificultades y decisiones de diseño
 
-[Discutir los principales inconvenientes técnicos, económicos y temporales encontrados durante el desarrollo y cómo fueron resueltos.]
+[COMPLETAR]
+
+Discutir los principales inconvenientes técnicos, económicos y temporales encontrados durante el desarrollo y cómo fueron resueltos.
 
 ## 5.3 Trabajo futuro
 
-[Proponer ampliaciones posibles.]
+[COMPLETAR]
 
-Algunas líneas de trabajo:
-
-- Incorporación de un sensor de pH comercial.
-- Optimización de las mediciones de nivel y dosificación.
-- Mejoras en la interfaz de usuario.
-- Incorporación de nuevas funcionalidades de monitoreo.
-- Optimización del consumo energético.
-- Mejoras en la detección y diagnóstico de fallas.
+Proponer ampliaciones posibles.
 
 ---
 
@@ -1024,45 +1024,27 @@ Algunas líneas de trabajo:
 
 ## 6.1 Herramientas utilizadas
 
-[Identificar las herramientas de IA utilizadas durante el desarrollo.]
+[COMPLETAR]
 
 ## 6.2 Aplicaciones durante el desarrollo
 
-[Describir los usos concretos: asistencia en programación, depuración, documentación, análisis de circuitos, interpretación de resultados, etc.]
+[COMPLETAR]
 
 ## 6.3 Validación de los resultados
 
-[Explicar cómo se verificaron las respuestas y propuestas generadas por IA, mediante simulaciones, documentación técnica, ensayos y revisión del grupo.]
+[COMPLETAR]
 
 ---
 
 # Capítulo 7: Bibliografía y referencias
 
-[Incluir las referencias bibliográficas siguiendo el formato IEEE.]
+[COMPLETAR]
 
-Se recomienda separar, si resulta conveniente:
+Incluir las referencias bibliográficas.
 
-- Hojas de datos de componentes.
-- Manuales de referencia del STM32.
-- Documentación de STM32CubeIDE y HAL.
-- Documentación del protocolo BLE y módulo HM-10.
-- Bibliografía de sistemas embebidos y tiempo real.
-- Documentación de herramientas de desarrollo.
 
 ---
 
 # Anexos
 
-## Anexo A: Esquemático eléctrico completo
-
-## Anexo B: Diseño de PCB y vistas de montaje
-
-## Anexo C: Asignación completa de pines
-
-## Anexo D: Diagramas de máquinas de estados
-
-## Anexo E: Estructura del código fuente
-
-## Anexo F: Resultados experimentales complementarios
-
-## Anexo G: Salidas de compilación y Build Analyzer
+[COMPLETAR]
